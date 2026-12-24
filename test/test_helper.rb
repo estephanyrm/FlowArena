@@ -2,10 +2,10 @@ ENV["RAILS_ENV"] ||= "test"
 require "simplecov"
 SimpleCov.start "rails" do
   command_name "Unit/Integration Tests"
-  use_merging true
+  merging true
   merge_timeout 3600
-  add_filter "app/mailers/application_mailer.rb"
-  add_filter do |source_file|
+  skip "app/mailers/application_mailer.rb"
+  skip do |source_file|
     source_file.filename.include?("application_controller") &&
     source_file.lines.none? { |l| l.covered? }
   end
