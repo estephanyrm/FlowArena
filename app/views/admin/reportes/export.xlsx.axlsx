@@ -40,7 +40,7 @@ wb.add_worksheet(name: "Reporte de Ventas") do |sheet|
       zona_r&.nombre   || "—",
       compra.cantidad,
       compra.precio_total.to_i,
-      compra.created_at.in_time_zone('America/Bogota').strftime("%d/%m/%Y %H:%M"),
+      compra.created_at.in_time_zone("America/Bogota").strftime("%d/%m/%Y %H:%M"),
       es_pagado ? "Pagado" : "Pendiente"
     ],
     types:  [ :string, :string, :string, :string, :integer, :integer, :string, :string ],
@@ -49,7 +49,7 @@ wb.add_worksheet(name: "Reporte de Ventas") do |sheet|
 
   # Fila de totales
   if @compras.any?
-    total_boletos  = @compras.sum{ |c| c.cantidad.to_i }
+    total_boletos  = @compras.sum { |c| c.cantidad.to_i }
     total_ingresos = @compras.sum { |c| c.precio_total.to_i }
 
     sheet.add_row([])   # fila en blanco separadora

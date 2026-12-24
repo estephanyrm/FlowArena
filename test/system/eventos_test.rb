@@ -1,7 +1,6 @@
 require "application_system_test_case"
 
 class EventosTest < ApplicationSystemTestCase
-
   test "ST-09: la home lista eventos activos" do
     evento1 = Evento.create!(
       nombre:      "Concierto Activo Uno",
@@ -107,5 +106,4 @@ class EventosTest < ApplicationSystemTestCase
     # Badge visible en la tarjeta del evento (texto en mayúsculas)
     assert_text "AGOTADO"
   end
-
 end

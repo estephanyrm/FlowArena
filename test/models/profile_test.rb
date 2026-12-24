@@ -1,7 +1,6 @@
 require "test_helper"
 
 class ProfileTest < ActiveSupport::TestCase
-
   test "profile pertenece a un usuario" do
     user = User.create!(name: "Julián", email: "julian@test.com", password: "password123")
     profile = Profile.create!(user: user)

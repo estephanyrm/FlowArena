@@ -14,12 +14,12 @@ class Admin::EventosController < Admin::BaseController
 
   def show
     @evento = Evento.includes(:zonas).find(params[:id])
- 
+
     if @evento.eliminado?
       redirect_to root_path, alert: "Este evento ya no está disponible."
       return
     end
- 
+
     @zona = @evento.zonas.first
     # Rails renderiza automáticamente app/views/eventos/show.html.erb
   rescue ActiveRecord::RecordNotFound

@@ -45,7 +45,7 @@ Rails.application.routes.draw do
     resources :eventos do
       resources :zonas
     end
-     resources :usuarios, only: [:index, :new, :create, :show]
+     resources :usuarios, only: [ :index, :new, :create, :show ]
     resources :reportes, only: [ :index ] do
       collection { get :export }
     end

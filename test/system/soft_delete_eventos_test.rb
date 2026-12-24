@@ -3,7 +3,6 @@ require "application_system_test_case"
 # Verifica que un evento eliminado desde el panel admin deja
 # de aparecer en la home para los usuarios finales.
 class SoftDeleteEventosTest < ApplicationSystemTestCase
-
   def setup
     @admin = Admin.create!(
       email:    "admin_sd@flowarena.com",
@@ -98,5 +97,4 @@ class SoftDeleteEventosTest < ApplicationSystemTestCase
     assert_text "Mis Boletos"
     assert_text "Evento Con Boletos"
   end
-
 end

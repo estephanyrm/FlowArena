@@ -1,7 +1,7 @@
 require "test_helper"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
-  driven_by :selenium, using: :headless_chrome, screen_size: [1400, 900] do |driver_options|
+  driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 900 ] do |driver_options|
     driver_options.add_argument("--headless=new")
     driver_options.add_argument("--no-sandbox")
     driver_options.add_argument("--disable-dev-shm-usage")

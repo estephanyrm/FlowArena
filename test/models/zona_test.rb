@@ -1,7 +1,6 @@
 require "test_helper"
 
 class ZonaTest < ActiveSupport::TestCase
-
   def setup
     @evento = Evento.create!(
       nombre: "Festival Zona", descripcion: "Desc",

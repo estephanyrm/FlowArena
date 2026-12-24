@@ -287,7 +287,7 @@ class ComprasControllerTest < ActionDispatch::IntegrationTest
   test "create redirige si no hay cupos disponibles" do
     # Zona con capacidad 1
     zona = @evento.zonas.create!(nombre: "VIP", precio_cents: 50_000, capacidad: 1)
-    
+
     # Crear un boleto que ocupe el único cupo disponible
     compra_previa = Compra.create!(
       user: @user, email: @user.email,

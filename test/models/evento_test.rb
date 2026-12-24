@@ -1,7 +1,6 @@
 require "test_helper"
 
 class EventoTest < ActiveSupport::TestCase
-
   def evento_valido(attrs = {})
     {
       nombre: "Evento Test", descripcion: "Desc",

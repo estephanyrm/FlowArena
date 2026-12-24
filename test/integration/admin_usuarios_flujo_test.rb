@@ -69,7 +69,7 @@ class AdminUsuariosFlujoTest < ActionDispatch::IntegrationTest
     get admin_usuario_path(@user)
     # 200 si la vista show existe, 406 si no responde HTML — ambos indican
     # que la acción fue encontrada y procesada correctamente
-    assert_includes [200, 406], response.status
+    assert_includes [ 200, 406 ], response.status
   end
 
   test "acceder a un usuario inexistente devuelve 404" do

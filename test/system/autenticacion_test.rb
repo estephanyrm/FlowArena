@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class AutenticacionTest < ApplicationSystemTestCase
   def teardown
-    User.where(email: ["nuevo@test.com", "login@test.com", "duplicado@test.com"]).destroy_all
+    User.where(email: [ "nuevo@test.com", "login@test.com", "duplicado@test.com" ]).destroy_all
     super
   end
 
@@ -29,7 +29,7 @@ class AutenticacionTest < ApplicationSystemTestCase
     visit new_user_session_path
     fill_in "E-Mail",     with: "login@test.com"
     fill_in "Contraseña", with: "password123"
-    find("input[name='habeas_data']").check  
+    find("input[name='habeas_data']").check
     click_button "Ingresar"
 
     assert_text "Sesión iniciada correctamente."
@@ -42,7 +42,7 @@ class AutenticacionTest < ApplicationSystemTestCase
     )
 
     visit new_user_registration_path
-    fill_in "Nombre",     with: "Cualquier Nombre"       
+    fill_in "Nombre",     with: "Cualquier Nombre"
     fill_in "E-Mail",     with: "duplicado@test.com"
     fill_in "Contraseña", with: "password123"
     find("input[name='habeas_data']").check
@@ -55,11 +55,10 @@ class AutenticacionTest < ApplicationSystemTestCase
     visit new_user_session_path
     fill_in "E-Mail",     with: "noexiste@test.com"
     fill_in "Contraseña", with: "mal_password"
-    find("input[name='habeas_data']").check   
+    find("input[name='habeas_data']").check
     click_button "Ingresar"
 
     assert_current_path new_user_session_path
     assert_text "o contraseña inválidos"
   end
-
 end

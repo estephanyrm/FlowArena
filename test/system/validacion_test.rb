@@ -1,7 +1,6 @@
 require "application_system_test_case"
 
 class ValidacionTest < ApplicationSystemTestCase
-
   # Helpers
 
   def crear_boleto_pagado(usado: false)
@@ -66,5 +65,4 @@ class ValidacionTest < ApplicationSystemTestCase
     assert_text "YA UTILIZADO"
     assert_text "Este boleto ya fue escaneado"
   end
-
 end

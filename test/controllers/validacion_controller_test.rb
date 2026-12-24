@@ -1,7 +1,6 @@
 require "test_helper"
 
 class ValidacionControllerTest < ActionDispatch::IntegrationTest
-
   def setup
     @evento = Evento.create!(
       nombre: "Festival", descripcion: "Desc",

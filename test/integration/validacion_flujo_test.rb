@@ -58,7 +58,7 @@ class ValidacionFlujoTest < ActionDispatch::IntegrationTest
     assert_match "YA UTILIZADO", response.body
   end
 
-  # POST /validar/:token 
+  # POST /validar/:token
 
   test "confirmar ingreso marca el boleto como usado y redirige" do
     assert_not @boleto.usado?

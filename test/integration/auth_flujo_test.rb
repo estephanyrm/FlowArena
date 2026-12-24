@@ -33,7 +33,7 @@ class AuthFlujoTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  # ── Registro de usuario (HU-07) 
+  # ── Registro de usuario (HU-07)
 
   test "un usuario nuevo puede registrarse con datos válidos" do
     assert_difference "User.count", 1 do
