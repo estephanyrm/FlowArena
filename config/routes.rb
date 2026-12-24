@@ -18,7 +18,9 @@ Rails.application.routes.draw do
 
   # Ruta de la pagina de eventos
   get "pagina_eventos", to: "home#pagina_eventos", as: "pagina_eventos"
-  resources :eventos, only: [ :show ]
+  # /eventos/:id no tiene controlador propio: redirige a la página real del evento
+  get "eventos/:id", to: redirect { |params, _req| "/pagina_eventos?id=#{params[:id]}" },
+                     constraints: { id: /\d+/ }, as: "evento"
 
   # Rutas para Compras (RF-06, RF-12)
   resources :compras, only: [ :index, :show, :create, :new ] do

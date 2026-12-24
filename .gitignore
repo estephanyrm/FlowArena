@@ -105,5 +105,5 @@ yarn-debug.log*
 /app/assets/builds/*
 !/app/assets/builds/.keep
 
-# .env (nunca lo subas al repo)
-LOAD_TEST_TOKEN=mi-token-secreto-local
+# Metadatos que Windows agrega a las descargas (se copian al usar WSL)
+*:Zone.Identifier
