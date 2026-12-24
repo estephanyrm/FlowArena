@@ -301,7 +301,7 @@ class AdminFlujoTest < ActionDispatch::IntegrationTest
     sign_in @admin
 
     zona = @evento.zonas.create!(nombre: "General", capacidad: 100, precio_cents: 50000)
-    ["ORD-EXP-005", "ORD-EXP-006"].each_with_index do |orden, i|
+    [ "ORD-EXP-005", "ORD-EXP-006" ].each_with_index do |orden, i|
       compra = Compra.create!(
         email: "bulk#{i}@test.com", numero_orden: orden,
         cantidad: 1, precio_total: 50000, estado: "completado"

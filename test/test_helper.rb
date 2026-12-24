@@ -17,15 +17,15 @@ require "rails/test_help"
 
 class ActiveSupport::TestCase
   parallelize(workers: :number_of_processors)
-  
+
   # Esto le dice a SimpleCov el nombre de cada proceso paralelo
   parallelize_setup do |worker|
     SimpleCov.command_name "Unit/Integration Tests (worker #{worker})"
   end
-  
+
   parallelize_teardown do |worker|
     SimpleCov.result
   end
-  
+
   include Devise::Test::IntegrationHelpers
 end

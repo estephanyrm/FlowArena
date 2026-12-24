@@ -150,7 +150,7 @@ class Admin::EventosControllerTest < ActionDispatch::IntegrationTest
     get admin_eventos_path
     assert_response :redirect
   end
-  
+
   test "edit con evento inexistente redirige" do
     sign_in @admin
     get edit_admin_evento_path(id: 999999)

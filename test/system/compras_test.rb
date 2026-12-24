@@ -1,7 +1,6 @@
 require "application_system_test_case"
 
 class ComprasTest < ApplicationSystemTestCase
-
   # Helpers
   def crear_evento_con_zona(nombre_evento: "Festival Test", zona_nombre: "General",
                              capacidad: 100, precio_cents: 50_000)
@@ -147,5 +146,4 @@ class ComprasTest < ApplicationSystemTestCase
     assert_current_path new_user_session_path
     assert_text "Debes iniciar sesión para ver tus compras."
   end
-
 end

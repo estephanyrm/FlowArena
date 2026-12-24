@@ -5,7 +5,7 @@
 class Zona < ApplicationRecord
   belongs_to :evento
   has_many :boletos, dependent: :destroy
-  
+
   # Usando Money-Rails para manejar el dinero
   monetize :precio_cents, disable_validation: true, subunits_per_unit: 1
 
@@ -20,15 +20,15 @@ class Zona < ApplicationRecord
   PRECIO_MAXIMO = 3_000_000
 
   # Validaciones de presencia y unicidad
-  validates :nombre, uniqueness: { 
-    scope: :evento_id, 
-    message: "esta zona ya ha sido registrada para este evento" 
+  validates :nombre, uniqueness: {
+    scope: :evento_id,
+    message: "esta zona ya ha sido registrada para este evento"
   }
   validates :nombre, presence: { message: "debe seleccionar una zona válida" }
 
   # Validación personalizada para el precio
   validate :validar_precio_maximo
-  
+
   # Validación de capacidad
   validate :capacidad_dentro_del_tope
 
@@ -39,9 +39,9 @@ class Zona < ApplicationRecord
   elsif precio_cents <= 0
     errors.add(:precio_cents, "debe ser mayor a 0")
   elsif precio_cents > PRECIO_MAXIMO
-    valor_formateado = ActiveSupport::NumberHelper.number_to_delimited(precio_cents, delimiter: '.')
-    tope_formateado = ActiveSupport::NumberHelper.number_to_delimited(PRECIO_MAXIMO, delimiter: '.')
-    
+    valor_formateado = ActiveSupport::NumberHelper.number_to_delimited(precio_cents, delimiter: ".")
+    tope_formateado = ActiveSupport::NumberHelper.number_to_delimited(PRECIO_MAXIMO, delimiter: ".")
+
     # Usamos :base para que no añada "Precio cents" al principio
     errors.add(:base, "El valor de $#{valor_formateado} COP excede el máximo permitido de $#{tope_formateado} COP")
   end
@@ -52,7 +52,7 @@ end
     return if nombre.blank?
     tope = CAPACIDADES[nombre]
     return unless tope
-    
+
     if capacidad.blank? || capacidad.to_i < 1
       errors.add(:capacidad, "debe ser mayor a 0")
     elsif capacidad.to_i > tope

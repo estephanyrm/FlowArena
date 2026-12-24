@@ -1,7 +1,6 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-
   # search_by_query
   test "search_by_query encuentra por nombre parcial" do
     user = User.create!(name: "Carlos Ruiz", email: "carlos@test.com", password: "password123")
@@ -47,7 +46,7 @@ class UserTest < ActiveSupport::TestCase
     assert_includes user.compras, compra
   end
 
-  # Devise validations 
+  # Devise validations
 
   test "email debe ser único" do
     User.create!(name: "Isabel", email: "unico@test.com", password: "password123")

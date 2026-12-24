@@ -143,7 +143,7 @@ class ComprasFlujoTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
-  # Confirmar pago 
+  # Confirmar pago
 
   test "POST confirmar_pago completa la compra y emite boletos" do
     sign_in @user

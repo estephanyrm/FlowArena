@@ -1,7 +1,6 @@
 require "test_helper"
 
 class ReporteTest < ActiveSupport::TestCase
-
   test "se puede crear un reporte sin atributos" do
     # El modelo Reporte no tiene validaciones declaradas
     reporte = Reporte.new

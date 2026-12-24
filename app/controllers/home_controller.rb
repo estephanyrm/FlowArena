@@ -15,7 +15,7 @@ class HomeController < ApplicationController
     if @evento.nil?
       redirect_to root_path, alert: "Evento no encontrado"
     else
-      @zona = @evento.zonas.first  
+      @zona = @evento.zonas.first
       render "eventos/show", layout: "application"
     end
   end

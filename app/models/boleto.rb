@@ -2,12 +2,12 @@ class Boleto < ApplicationRecord
   belongs_to :zona
   belongs_to :compra
 
-  # Validación de uso 
+  # Validación de uso
   def usado?
     usado == true
   end
 
-  #  Snapshot helpers 
+  #  Snapshot helpers
   # Estos métodos devuelven el dato del snapshot si la zona/evento ya no
   # existe en la BD (fue eliminado con soft-delete o por error previo).
 

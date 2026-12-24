@@ -1,7 +1,6 @@
 require "application_system_test_case"
 
 class ReportesExportTest < ApplicationSystemTestCase
-
   def setup
     @admin = Admin.create!(
       email:    "admin_rep@flowarena.com",
@@ -64,5 +63,4 @@ class ReportesExportTest < ApplicationSystemTestCase
     # Debe redirigir al login de admins
     assert_no_current_path admin_reportes_path
   end
-
 end

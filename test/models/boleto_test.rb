@@ -74,7 +74,7 @@ class BoletoTest < ActiveSupport::TestCase
     end
   end
 
-  # Tests para usado? (RF-08 / validación QR) 
+  # Tests para usado? (RF-08 / validación QR)
   test "usado? retorna false cuando el boleto no ha sido usado" do
     boleto = @compra.boletos.create!(zona: @zona, token_qr: SecureRandom.uuid, estado: "pagado")
     assert_not boleto.usado?, "El boleto no debería estar marcado como usado"
@@ -109,7 +109,7 @@ class BoletoTest < ActiveSupport::TestCase
     )
     assert_equal "VIP Snapshot", boleto.nombre_zona_safe
   end
- 
+
   test "nombre_zona_safe retorna el nombre de la zona viva cuando no hay snapshot" do
     boleto = @compra.boletos.create!(
       zona: @zona, token_qr: SecureRandom.uuid,
@@ -118,7 +118,7 @@ class BoletoTest < ActiveSupport::TestCase
     )
     assert_equal @zona.nombre, boleto.nombre_zona_safe
   end
- 
+
   test "nombre_evento_safe retorna el snapshot si existe" do
     boleto = @compra.boletos.create!(
       zona: @zona, token_qr: SecureRandom.uuid,
@@ -126,14 +126,14 @@ class BoletoTest < ActiveSupport::TestCase
     )
     assert_equal "Evento Snapshot", boleto.nombre_evento_safe
   end
- 
+
   test "nombre_evento_safe retorna el nombre del evento vivo cuando no hay snapshot" do
     boleto = @compra.boletos.create!(
       zona: @zona, token_qr: SecureRandom.uuid, estado: "pagado"
     )
     assert_equal @evento.nombre, boleto.nombre_evento_safe
   end
- 
+
   test "precio_boleto_safe retorna precio_boleto_cents si existe" do
     boleto = @compra.boletos.create!(
       zona: @zona, token_qr: SecureRandom.uuid,
@@ -141,7 +141,7 @@ class BoletoTest < ActiveSupport::TestCase
     )
     assert_equal 99999, boleto.precio_boleto_safe
   end
- 
+
   test "precio_boleto_safe retorna el precio de la zona cuando no hay snapshot" do
     boleto = @compra.boletos.create!(
       zona: @zona, token_qr: SecureRandom.uuid, estado: "pagado"
@@ -162,5 +162,4 @@ class BoletoTest < ActiveSupport::TestCase
     tokens = 5.times.map { SecureRandom.uuid }
     assert_equal 5, tokens.uniq.length, "SecureRandom.uuid produjo duplicados"
   end
-
 end

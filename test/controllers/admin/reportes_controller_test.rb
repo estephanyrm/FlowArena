@@ -75,7 +75,7 @@ class Admin::ReportesControllerTest < ActionDispatch::IntegrationTest
     }
     assert_response :success
     assert_match "0 $", response.body        # ingresos = 0
-    assert_no_match "FA-REP-001", response.body 
+    assert_no_match "FA-REP-001", response.body
   end
 
   test "index filtra por evento_id" do

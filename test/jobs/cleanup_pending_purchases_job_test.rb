@@ -1,7 +1,6 @@
 require "test_helper"
 
 class CleanupPendingPurchasesJobTest < ActiveJob::TestCase
-
   def setup
     @evento = Evento.create!(
       nombre: "Festival Job", descripcion: "Desc",
